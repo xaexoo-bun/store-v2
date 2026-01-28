@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин - Вход</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+    .holder{
+        width: 50%;
+        height: 550px;
+        background-color: #191919;
+        border-radius: 10px;
+        color: white;
+        margin: 50px 0 50px 0;
+        gap: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    #enter{
+        font-size: 48px;
+        text-align: center;
+        margin-bottom: 30px;
+        margin-top: 50px;
+    }
+    #nickInput,#passwdInput{
+        width: 70%;
+        height: 50px;
+        border: none;
+        border-radius: 5px;
+        background-color: #ececec;
+        transition: 0.1s linear;
+        &::placeholder{padding-left: 12px;}
+        &:hover{box-shadow: 0 0 0 4px whitesmoke;}
+    }
+    #login{
+        width: 70%;
+        height: 50px;
+        background-color: rgb(151, 0, 0);;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5px;
+        text-decoration: none;
+        color: #ececec;
+        transition: 0.1s linear;
+        
+        &:hover{box-shadow: 0 0 0 4px whitesmoke;}
+    }
+    #register{
+        width: 70%;
+        height: 50px;
+        background-color: #ececec;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5px;
+        text-decoration: none;
+        color: #191919;
+        transition: 0.1s linear;
+        &:hover{box-shadow: 0 0 0 4px whitesmoke;}
+    }
+    #forgor{
+        text-decoration: none;
+        color: whitesmoke;
+        margin-top: 10px;
+    }
+</style>
+    </head>
+<body>
+    <header>
+        <a href="/">zora</a>
+        <img src="{{ url_for('static', filename='img/burger.svg') }}" alt="Меню" id="burger">
+    </header>
+    <main>
+        {% if error %}
+  <p style="color:red; margin-top:20px;">{{ error }}</p>
+{% endif %}
+<form class="holder" method="post" action="/login">
+    <p id="enter">Вход в аккаунт</p>
+
+    <input
+      type="text"
+      name="username"
+      placeholder="Никнейм"
+      id="nickInput"
+      required
+    >
+
+    <input
+      type="password"
+      name="password"
+      placeholder="Пароль"
+      id="passwdInput"
+      required
+    >
+
+    <button type="submit" id="login">Вход</button>
+
+    <a href="/register" id="register">Зарегистрироваться</a>
+    <a href="#" id="forgor">Забыли пароль?</a>
+</form>
+    </main>
+      <footer>
+    <p>Футер</p>
+  </footer>
+  <script src="{{ url_for('static', filename='burger.js') }}"></script>
+</body>
+</html>

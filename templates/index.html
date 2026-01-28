@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин - Главная</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+  .slider-container {
+  position: relative;
+  width: 70%;
+  margin: 10px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #191919;
+  transition: all 0.3s ease;
+}
+.slides-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+.slides {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+.slide {
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.slide img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+  background-color: #191919;
+  height: 45px;
+  width: 45px;
+  transition: 0.1s linear;
+  &:hover{box-shadow: 0 0 0 4px white;}
+  &:active{scale: 0.95;}
+}
+.slider-btn.prev {
+  left: 10px;
+}
+.slider-btn.next {
+  right: 10px;
+}
+.slide-counter {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  background-color: #191919;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.boxes{
+  width: 70%;
+  display: grid;
+  grid-auto-flow: column;
+  gap: 10px;
+}
+#one{
+  background-color: #ececec;
+  border-radius: 10px;
+  text-align: center;
+  padding-bottom: 14px;
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+#boxtext{
+  font-size: 24px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+#boxbutton{
+  width: 95%;
+  height: 50px;
+  background-color: rgb(151, 0, 0);
+  color: white;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.1s linear;
+  font-size: 18px;
+  &:hover{box-shadow: 0 0 0 4px rgb(183, 8, 8);}
+  &:active{scale: 0.95;}
+}
+.example{
+  width: 95%;
+  height: 200px;
+  border-radius: 10px;
+  background-color: #191919;
+  margin: 10px;
+}
+
+
+@media(max-width:768px){
+  .slider-container,.boxes{width: 95%;}
+}
+@media(max-width:968px){
+  .slider-container,.boxes{width: 85%;}
+  .boxes{grid-auto-flow: row;}
+}
+</style>
+</head>
+<body>
+    <header>
+        <a href="/">zora</a>
+        <img src="{{ url_for('static', filename='img/burger.svg') }}" alt="Меню" id="burger">
+    </header>
+    <main>
+         <div class="slider-container">
+  <button class="slider-btn prev">&lt;</button>
+
+  <div class="slides-wrapper">
+    <div class="slides">
+      <div class="slide"><img src="{{ url_for('static', filename='img/1.jpg') }}" alt="Слайд 1"></div>
+      <div class="slide"><img src="{{ url_for('static', filename='img/2.jpg') }}" alt="Слайд 2"></div>
+      <div class="slide"><img src="{{ url_for('static', filename='img/3.jpg') }}" alt="Слайд 3"></div>
+    </div>
+  </div>
+  <button class="slider-btn next">&gt;</button>
+  <div class="slide-counter">
+    <span id="current-slide">1</span> / <span id="total-slides">3</span>
+  </div>
+</div>
+<div class="boxes">
+    <div class="man" id="one">
+      <p id="boxtext">Мужской каталог</p>
+      <div class="example"></div>
+      <button id="boxbutton">Посетить</button>
+    </div>
+    <div class="woman" id="one">
+      <p id="boxtext">Женский каталог</p>
+      <div class="example"></div>
+      <button id="boxbutton">Посетить</button>
+    </div>
+</div>
+    </main>
+  <footer>
+    <p>Футер</p>
+  </footer>
+<script src="{{ url_for('static', filename='burger.js') }}"></script>
+<script src="{{ url_for('static', filename='slider.js') }}"></script>
+<script src="{{ url_for('static', filename='imageZoom.js') }}"></script>
+</body>
+</html>
